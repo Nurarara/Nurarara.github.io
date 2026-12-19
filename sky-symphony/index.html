@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>London Sky Symphony</title>
+    <meta name="theme-color" content="#040914" />
+    <meta property="og:title" content="London Sky Symphony" />
+    <meta
+      property="og:description"
+      content="Hear London’s air traffic become a live, ever-changing piece of music. Tap a flight to discover its note."
+    />
+    <meta property="og:image" content="https://nurarara.github.io/sky-symphony/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <canvas id="radar" aria-label="London flight radar. Tap an aircraft to inspect it."></canvas>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 42 32">
+          <path d="M1 15v2m5-7v12m5-17v22m5-17v12m5-21v30m5-23v16m5-19v22m5-16v10m5-7v4" /></svg
+        >SKY SYMPHONY
+      </div>
+      <div class="actions">
+        <button id="record" title="Record mode • tap anywhere to exit" aria-label="Record mode">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" />
+            <circle cx="12" cy="12" r="4" fill="currentColor" />
+          </svg>
+        </button>
+        <button id="full" title="Full screen" aria-label="Full screen">
+          <svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5" /></svg>
+        </button>
+      </div>
+    </header>
+    <main>
+      <div class="meta">
+        <button id="source" title="Switch between live and replay">
+          <i></i><span id="status">Tuning in</span></button
+        ><span id="time">London</span>
+      </div>
+      <h1>
+        London<br />
+        <em>Sky Symphony</em>
+      </h1>
+      <div class="counter">
+        <strong id="count">–</strong> <span id="caption">Looking for flights</span>
+      </div>
+      <div id="audio">
+        <button id="start" aria-label="Tap to listen to the sky above London">
+          <svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 4 20 12 6 20Z" /></svg>Tap to listen
+        </button>
+        <small id="hint">iPhone: turn off silent mode</small>
+        <div id="controls" hidden>
+          <div class="switch">
+            <button id="calm" aria-pressed="true">Calm</button
+            ><button id="pulse" aria-pressed="false">Pulse</button>
+          </div>
+          <button id="mute" aria-label="Mute">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 9h4l5-4v14l-5-4H3Z" />
+              <path id="waves" d="M16 9q3 3 0 6m3-9q6 6 0 12" />
+            </svg>
+          </button>
+          <input id="volume" aria-label="Volume" type="range" min="0" max="100" value="65" />
+        </div>
+      </div>
+    </main>
+    <aside id="card" hidden>
+      <button id="close" aria-label="Close flight details">×</button><b id="flight"></b
+      ><span id="type"></span>
+      <p id="details"></p>
+      <div id="note"></div>
+    </aside>
+    <footer>
+      <div class="legend">
+        Altitude <span>0</span>
+        <div></div>
+        40k ft
+      </div>
+      <div class="credits">
+        <a id="credit" href="https://adsb.lol/">Live data: adsb.lol (ODbL)</a> ·
+        <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>
+      </div>
+    </footer>
+  </body>
+</html>
